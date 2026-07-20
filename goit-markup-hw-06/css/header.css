@@ -1,0 +1,169 @@
+.header {
+  border-bottom: 1px solid #e7e9fc;
+  box-shadow:
+    0 1px 6px rgba(46, 47, 66, 0.08),
+    0 1px 1px rgba(46, 47, 66, 0.16),
+    0 2px 1px rgba(46, 47, 66, 0.08);
+}
+
+.header-wraper {
+  display: flex;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.33;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #2e2f42;
+  padding: 16px 0;
+}
+
+.header-nav,
+.header address {
+  display: none;
+}
+
+.header-nav-link {
+  display: none;
+  column-gap: 40px;
+  padding-left: 0;
+}
+
+.link-header:hover,
+.link-header:focus {
+  color: #404bbf;
+}
+
+.link-header::after {
+  content: "";
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+  height: 4px;
+  bottom: 0;
+  position: absolute;
+  transform: scaleX(0);
+  transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-header:hover::after,
+.link-header:focus::after {
+  transform: scaleX(1);
+  background-color: #404bbf;
+}
+
+.link-header.active {
+  color: #404bbf;
+}
+
+.link-header.active::after {
+  transform: scaleX(1);
+  background-color: #404bbf;
+}
+
+.header-right {
+  display: none;
+}
+
+.contact-header {
+  color: #434455;
+  text-decoration: none;
+  font-style: normal;
+  position: relative;
+  transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-header:hover,
+.contact-header:focus {
+  color: #404bbf;
+}
+
+@media screen and (min-width: 768px) {
+  .logo {
+    padding: 0;
+  }
+
+  .header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-right {
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: 120px;
+    gap: 0;
+    display: flex;
+  }
+
+  .burger-menu,
+  .burger-menu-btn {
+    display: none;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-nav-link {
+    display: flex;
+  }
+
+  .link-header {
+    color: #2e2f42;
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    padding-top: 24px;
+    font-size: 16px;
+    line-height: 1.5;
+    padding-bottom: 24px;
+    position: relative;
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .header address {
+    display: block;
+  }
+
+  .social-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 0;
+  }
+
+  .contact-header {
+    font-size: 12px;
+    line-height: 1.17;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media screen and (min-width: 1158px) {
+  .social-list {
+    flex-direction: row;
+    column-gap: 40px;
+  }
+
+  .contact-header {
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  .header-right {
+    display: flex;
+    gap: 340px;
+    align-items: center;
+    margin-left: 76px;
+  }
+}
